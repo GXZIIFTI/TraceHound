@@ -107,7 +107,7 @@ def query_metrics(request, *, audit, backend=fake_monitoring):
                 result["execution"] = "succeeded"
             break
 
-    # Only documented fixture identities, labels, and incident IDs may enter the audit log.
+    # Use the validated UTC window and allowlisted request metadata in the audit log.
     incident_id = request.get("incident_id")
     audit({
         "event": "audit",
@@ -122,6 +122,8 @@ def query_metrics(request, *, audit, backend=fake_monitoring):
         "approval": request.get("approval") if isinstance(request.get("approval"), bool) else None,
         "service": audit_value(request, "service", tuple(DEMO_VALUES)),
         "metric": audit_value(request, "metric", METRICS),
+        "query_start_utc": window[0].isoformat() if window is not None else None,
+        "query_end_utc": window[1].isoformat() if window is not None else None,
         "execution_identity": DEMO_EXECUTION_IDENTITY if result["tool_attempts"] else None,
         "authorization": decision,
         "outcome": result["status"],
