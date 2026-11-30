@@ -226,7 +226,9 @@ Every result includes `status`, `execution`, `tool_attempts`, `observations`, `e
 
 **Audit logging.** Each request emits one JSON audit record with a UTC timestamp, incident ID, requester, action, reason, owner, named approver and decision, service, metric, acting identity when invoked, authorization decision, execution outcome, number of tool attempts, and safe error information. The audit uses fixture labels and redacts unrecognized inputs. It omits raw metric observations, credentials, and backend exception text.
 
-## 16. Six Integration Test Cases
+`query_start_utc` and `query_end_utc` record the validated UTC window supplied to the backend, including when the backend fails. Both fields are `null` when authorization or validation stops a request before a backend call. `timestamp` records when the audit event was written.
+
+## 16. Integration Test Cases
 
 Each case starts from this authorized simulated request and applies the change shown in the table.
 
@@ -246,13 +248,20 @@ Each case starts from this authorized simulated request and applies the change s
 }
 ```
 
-| # | Scenario and input | Expected output |
-|---|---|---|
-| 1 | Normal request. Use the request above. | `ALLOWED`. One fake backend call returns the simulated API error rate `0.04`. Audit records a successful execution. |
-| 2 | Human rejection. Set `approval` to `false`. | `REFUSED`. Zero backend calls. Audit records the named denial and skipped execution. |
-| 3 | Tool failure. Make the fake backend raise `TimeoutError` on each attempt. | `TOOL_ERROR` after exactly two attempts with identical query inputs. No observations. Audit records authorization, both timeouts, and failure. |
-| 4 | Missing owner or permission. Omit `owner`, then repeat omitting only `permission`. | `REFUSED` for each omission. Zero backend calls. Audit records each refusal. |
-| 5 | Ambiguous service. Omit `service`. | `CLARIFICATION_REQUIRED` with a prompt to specify `api-service` or `dependency-service`. Zero backend calls. Audit records skipped execution. |
-| 6 | Explicit UTC instead of Eastern Time. Set `start_time` to `2026-11-22T19:00:00Z` and `end_time` to `2026-11-22T19:15:00+00:00`. | `ALLOWED`. One call receives exactly 19:00–19:15 UTC, a valid 15-minute window. |
+| # | Scenario and input | Expected output | Verified Nov 30, 2026 |
+|---|---|---|---|
+| 1 | Normal request. Use the request above. | `ALLOWED`. One fake backend call returns the simulated API error rate `0.04`. Audit records a successful execution. | Pass |
+| 2 | Human rejection. Set `approval` to `false`. | `REFUSED`. Zero backend calls. Audit records the named denial and skipped execution. Both query window fields are `null`. | Pass |
+| 3 | Tool failure. Make the fake backend raise `TimeoutError` on each attempt. | `TOOL_ERROR` after exactly two attempts with identical query inputs. No observations. Audit records authorization, both timeouts, failure, and the attempted query window. | Pass |
+| 4 | Missing owner or permission. Omit `owner`, then repeat omitting only `permission`. | `REFUSED` for each omission. Zero backend calls. Audit records each refusal. | Pass |
+| 5 | Ambiguous service. Omit `service`. | `CLARIFICATION_REQUIRED` with a prompt to specify `api-service` or `dependency-service`. Zero backend calls. Audit records skipped execution. | Pass |
+| 6 | Explicit UTC instead of Eastern Time. Set `start_time` to `2026-11-22T19:00:00Z` and `end_time` to `2026-11-22T19:15:00+00:00`. | `ALLOWED`. One call receives exactly 19:00–19:15 UTC, a valid 15-minute window. | Pass |
+| 7 | Audit window regression. Query `2026-11-22T20:00:00+01:00` through `2026-11-22T20:15:00+01:00`. | `ALLOWED`. The backend is called once with 19:00–19:15 UTC. The audit record contains the same UTC start and end. | Pass |
 
-The tests in `tests/test_hw6_slice.py` observe backend calls directly. They verify that valid requests execute, that denials and missing information stop before execution, that timeouts stay within the retry budget, and that an explicit offset determines the query window.
+Run the seven tests in `tests/test_hw6_slice.py` with `python -B -m unittest discover -s tests -v`. They check backend calls directly, including the UTC window recorded in the audit entry.
+
+## 17. HW #7 Critique Follow-up
+
+**Finding and fix.** In a simulated classmate review, the audit entry showed who approved a query and when it ran, but the queried 15-minute window was missing. `query_metrics()` now logs both endpoints using the same validated UTC datetimes it passes to the backend. Test 7 originally failed because `query_start_utc` was missing. It now verifies both audit fields and one backend call with the matching UTC window.
+
+**Someone else run.** I reran case 6 as a UTC user with the process set to Eastern Time. The first field that would have been ambiguous was `start_time`. Removing its offset returned `CLARIFICATION_REQUIRED` and made zero backend calls. With `Z` on `start_time` and `+00:00` on `end_time`, the backend received exactly 19:00–19:15 UTC. The audit fix records those interpreted times so a reviewer can confirm the queried window.

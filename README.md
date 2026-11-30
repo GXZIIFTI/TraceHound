@@ -8,12 +8,12 @@ From the repository root, run the allowed/refused demonstration with Python 3.11
 python -B -m agent.hw6_slice
 ```
 
-Run the six tests.
+Run all seven tests, including the HW #7 audit-window regression test.
 
 ```sh
 python -B -m unittest discover -s tests -v
 ```
 
-The backend, metric values, permissions, and approvals are simulated. The demonstration emits two audit records and two result records. The captured run is in `logs/hw6_run.txt`.
+The backend, metric values, permissions, and approvals are simulated. The demonstration emits two audit records and two result records. `logs/hw6_run.txt` contains the original HW #6 capture. New runs include the validated UTC query window in the audit records.
 
 A future Prometheus adapter can replace `fake_monitoring` through the `backend` argument of `query_metrics()`. Keep the gate in front of the adapter and map the allowlisted service and metric to fixed, bounded Prometheus queries executed with a read-only service identity.

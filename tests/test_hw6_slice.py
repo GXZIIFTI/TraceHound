@@ -55,6 +55,8 @@ class QueryMetricsTests(unittest.TestCase):
         self.assertIs(record["approval"], False)
         self.assertEqual(record["authorization"], "REFUSED")
         self.assertEqual(record["execution"], "skipped")
+        self.assertIsNone(record["query_start_utc"])
+        self.assertIsNone(record["query_end_utc"])
 
     def test_03_persistent_timeout_is_retried_once(self):
         self.backend.side_effect = TimeoutError("backend details")
@@ -72,6 +74,8 @@ class QueryMetricsTests(unittest.TestCase):
         self.assertEqual(record["authorization"], "ALLOWED")
         self.assertEqual(record["outcome"], "TOOL_ERROR")
         self.assertEqual(record["execution"], "failed")
+        self.assertEqual(record["query_start_utc"], "2026-11-22T19:00:00+00:00")
+        self.assertEqual(record["query_end_utc"], "2026-11-22T19:15:00+00:00")
         self.assertEqual(record["tool_errors"], ["timeout", "timeout"])
         self.assertNotIn("backend details", str(record))
 
@@ -108,6 +112,20 @@ class QueryMetricsTests(unittest.TestCase):
         self.assertEqual(result["status"], "ALLOWED")
         self.assertEqual(result["observations"]["start_time"], "2026-11-22T19:00:00+00:00")
         self.assertEqual(result["observations"]["end_time"], "2026-11-22T19:15:00+00:00")
+
+    def test_07_audit_records_the_validated_utc_query_window(self):
+        self.request["start_time"] = "2026-11-22T20:00:00+01:00"
+        self.request["end_time"] = "2026-11-22T20:15:00+01:00"
+        result = self.query()
+        self.backend.assert_called_once_with(
+            "api-service", "http_error_rate",
+            datetime(2026, 11, 22, 19, 0, tzinfo=timezone.utc),
+            datetime(2026, 11, 22, 19, 15, tzinfo=timezone.utc),
+        )
+        self.assertEqual(result["status"], "ALLOWED")
+        record = self.audit_record()
+        self.assertEqual(record["query_start_utc"], "2026-11-22T19:00:00+00:00")
+        self.assertEqual(record["query_end_utc"], "2026-11-22T19:15:00+00:00")
 
 
 if __name__ == "__main__":

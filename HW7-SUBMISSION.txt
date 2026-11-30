@@ -1,0 +1,44 @@
+HW #7 — Fix what the critique found
+
+Name  Ifti Mahmood Gazi
+Student ID  [ENTER STUDENT ID]
+Class  CSCI 355 Artificial Intelligence I
+Date  November 30, 2026
+Assignment number  7
+
+Critique finding, fix, and proof
+
+In a simulated classmate review, I could see who approved a query and when it
+ran, but I could not tell which 15-minute window it queried from the audit
+record. I added query_start_utc and query_end_utc using the validated UTC
+timestamps sent to the backend. Both fields are null for requests blocked
+before execution. Test 7 failed on the missing query_start_utc field before
+the fix. It now passes by checking that a +01:00 request results in one backend
+call for 19:00–19:15 UTC and an audit entry with the same two endpoints.
+
+Someone else run
+
+I ran case 6 as a UTC user while the process was set to Eastern Time. The
+first field that would have been ambiguous was start_time. I removed its
+offset and confirmed that TraceHound asked for clarification and made zero
+backend calls. With Z on start_time and +00:00 on end_time, the query ran for
+exactly 19:00–19:15 UTC. The audit fix preserves that interpreted window for
+later review.
+
+Test results on November 30, 2026
+
+#  Scenario                                      Result
+1  Approved request, one backend call           Pass
+2  Human rejection, zero backend calls          Pass
+3  Persistent timeout, exactly two attempts     Pass
+4  Missing owner or permission, zero calls      Pass
+5  Missing service, clarification required      Pass
+6  Explicit UTC, exact 15-minute window          Pass
+7  Audit window matches the backend window      Pass
+
+Run with python -B -m unittest discover -s tests -v.
+
+AI use
+
+OpenAI Codex helped reproduce the audit gap, implement the fix, and draft this summary.
+Codex checked that test 7 failed before the fix, reran case 6, and verified all seven tests passed afterward.
