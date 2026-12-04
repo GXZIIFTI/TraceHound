@@ -1,5 +1,6 @@
 """Run a permission-gated metric query against simulated monitoring data."""
 
+from argparse import ArgumentParser
 from datetime import datetime, timedelta, timezone
 import json
 import re
@@ -146,7 +147,43 @@ def print_json(record):
     print(json.dumps(record))
 
 
-def main():
+def print_walkthrough_audit(record):
+    metric = record["metric"].replace("_", " ")
+    target = f"{metric} for {record['service']}"
+    if record["outcome"] == "ALLOWED":
+        action = f"ACT — read {target}"
+        reason = f"investigate {record['reason'].replace('_', ' ')} after approval"
+    elif record["outcome"] == "REFUSED":
+        action = f"REFUSE — skip reading {target}"
+        reason = record["error"]
+    else:
+        action = f"HOLD — no observation returned for {target}"
+        reason = record["error"]
+
+    approval = {True: "approved", False: "denied", None: "undecided"}[record["approval"]]
+    print(
+        f"who={record['requester']} | what={action} | why={reason} | "
+        f"when={record['timestamp']} | whose name={record['approved_by']} ({approval}) | simulated"
+    )
+
+
+def main(argv=None):
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--walkthrough", action="store_true", help="wait for Enter, then show readable demo audit lines",
+    )
+    walkthrough = parser.parse_args(argv).walkthrough
+    if walkthrough:
+        print("Simulated demo ready. Press Enter to start.")
+        try:
+            input()
+        except KeyboardInterrupt:
+            print("\nDemo stopped before any query.")
+            return 130
+        except EOFError:
+            print("Demo stopped before any query.")
+            return 1
+
     request = {
         "incident_id": "INC-601",
         "requester": DEMO_OPERATOR,
@@ -161,10 +198,13 @@ def main():
         "approval": True,
     }
     denied_request = {**request, "incident_id": "INC-602", "approval": False}
+    audit = print_walkthrough_audit if walkthrough else print_json
     for demo_request in (request, denied_request):
-        result = query_metrics(demo_request, audit=print_json)
-        print_json({"event": "result", "incident_id": demo_request["incident_id"], **result})
+        result = query_metrics(demo_request, audit=audit)
+        if not walkthrough:
+            print_json({"event": "result", "incident_id": demo_request["incident_id"], **result})
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

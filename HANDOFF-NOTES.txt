@@ -1,0 +1,34 @@
+TraceHound — Ready for a stranger
+
+Name  Ifti Mahmood Gazi
+Student ID  [ENTER STUDENT ID]
+Class  CSCI 355 Artificial Intelligence I
+Date  December 3, 2026
+Assignment number  8
+
+Hand-off rung
+
+Rung 3 (act after a yes) lets incident responders approve a monitoring read before TraceHound runs it. Monitoring reads can expose operational details, so a named human decides whether a particular read can go ahead.
+
+Readable log lines from the simulated walkthrough
+
+who=demo-operator | what=ACT — read http error rate for api-service | why=investigate http errors after approval | when=2026-12-04T01:24:28+00:00 | whose name=Ifti Mahmood Gazi (approved) | simulated
+who=demo-operator | what=REFUSE — skip reading http error rate for api-service | why=The human approver denied the request. | when=2026-12-04T01:24:28+00:00 | whose name=Ifti Mahmood Gazi (denied) | simulated
+
+Stranger test
+
+Participant  Pending (first name or role)
+Test date  Pending
+Task 1  Identify who refused the read and why  — not done
+Task 2  Stop the walkthrough from the terminal  — not done
+Change based on participant observation  Pending
+
+For the 15-minute session, open a terminal in the repo and give the first-time participant only PAGE-ONE.md. Stay silent. Record each task as alone, with help (stuck), or not done.
+
+Rehearsal, December 3, 2026 (Codex)
+The regular demo ends too quickly to rehearse stopping. I added a pause before any query in the walkthrough. Ctrl+C returned control to the terminal with exit code 130 and no audit lines.
+
+AI use
+
+OpenAI Codex helped draft PAGE-ONE.md, format the log lines, and implement the pause.
+Codex checked both terminal paths and reran the seven repository tests.
