@@ -2,6 +2,8 @@
 
 HW #6 implements a read-only `query_metrics()` slice with a permission gate, explicit human approval, and a JSON audit record for each request.
 
+For the guided walkthrough and terminal stop instructions, see [PAGE-ONE.md](PAGE-ONE.md).
+
 From the repository root, run the allowed/refused demonstration with Python 3.11 or later.
 
 ```sh
