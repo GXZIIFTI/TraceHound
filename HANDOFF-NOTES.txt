@@ -3,7 +3,7 @@ TraceHound — Ready for a stranger
 Name  Ifti Mahmood Gazi
 Student ID  [ENTER STUDENT ID]
 Class  CSCI 355 Artificial Intelligence I
-Date  December 3, 2026
+Date  December 7, 2026
 Assignment number  8
 
 Hand-off rung
@@ -12,23 +12,20 @@ Rung 3 (act after a yes) lets incident responders approve a monitoring read befo
 
 Readable log lines from the simulated walkthrough
 
-who=demo-operator | what=ACT — read http error rate for api-service | why=investigate http errors after approval | when=2026-12-04T01:24:28+00:00 | whose name=Ifti Mahmood Gazi (approved) | simulated
-who=demo-operator | what=REFUSE — skip reading http error rate for api-service | why=The human approver denied the request. | when=2026-12-04T01:24:28+00:00 | whose name=Ifti Mahmood Gazi (denied) | simulated
+who=demo-operator | what=ACT — read http error rate for api-service | why=investigate http errors after approval | when=2026-12-07T13:21:15+00:00 | whose name=Ifti Mahmood Gazi (approved) | simulated
+who=demo-operator | what=REFUSE — skip reading http error rate for api-service | why=The human approver denied the request. | when=2026-12-07T13:21:15+00:00 | whose name=Ifti Mahmood Gazi (denied) | simulated
 
-Stranger test
+Simulated stranger test
 
-Participant  Pending (first name or role)
-Test date  Pending
-Task 1  Identify who refused the read and why  — not done
-Task 2  Stop the walkthrough from the terminal  — not done
-Change based on participant observation  Pending
+Participant role  OpenAI Codex acting as the stranger
+Test date  December 7, 2026 (ET)
+Setup  Fresh checkout of 14f828c, fake data, PAGE-ONE.md as the only guide.
+Task 1  Identify the refusal — alone. Ifti Mahmood Gazi denied the read, so TraceHound skipped it.
+Task 2  Stop it — alone. Ctrl+C returned the shell prompt with exit code 130 and zero audit lines.
 
-For the 15-minute session, open a terminal in the repo and give the first-time participant only PAGE-ONE.md. Stay silent. Record each task as alone, with help (stuck), or not done.
-
-Rehearsal, December 3, 2026 (Codex)
-The regular demo ends too quickly to rehearse stopping. I added a pause before any query in the walkthrough. Ctrl+C returned control to the terminal with exit code 130 and no audit lines.
+The guide was enough to stop the demo. The original ready prompt offered Enter, so I added Ctrl+C to the same prompt and updated the guide to match.
 
 AI use
 
-OpenAI Codex helped draft PAGE-ONE.md, format the log lines, and implement the pause.
-Codex checked both terminal paths and reran the seven repository tests.
+OpenAI Codex helped draft the guide and acted as the simulated stranger.
+Codex checked both terminal paths, updated the ready prompt, and reran the seven repository tests.

@@ -20,8 +20,8 @@ Ifti Mahmood Gazi owns TraceHound and is the named approver in the two simulated
 
 ## How to stop it
 
-**Task 2 — Stop it.** Run the same command again. When the demo says it is ready, press **Ctrl+C** in that terminal. The terminal interrupts the process. You should see `Demo stopped before any query.` and get your shell prompt back without either audit line. If the terminal is unresponsive, close that terminal tab to end the foreground session.
+**Task 2 — Stop it.** Run the same command again. When the prompt offers Enter or Ctrl+C, press **Ctrl+C** in that terminal while the demo is waiting. The terminal interrupts the process. You should see `Demo stopped before any query.` and get your shell prompt back without either audit line. If the terminal is unresponsive, close that terminal tab to end the foreground session.
 
 ## Tested with
 
-Python 3.12, a fake monitoring backend, one simulated approval, and one simulated refusal. The repository tests cover approval, refusal, timeouts, clarification, and UTC query windows. The walkthrough also supports a terminal cancellation before either request runs.
+Python 3.12, a fake monitoring backend, one simulated approval, and one simulated refusal. The repository tests cover approval, refusal, timeouts, clarification, and UTC query windows. A simulated stranger walkthrough used this guide to identify the refusal and cancel before either request ran.

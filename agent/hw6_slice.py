@@ -174,7 +174,7 @@ def main(argv=None):
     )
     walkthrough = parser.parse_args(argv).walkthrough
     if walkthrough:
-        print("Simulated demo ready. Press Enter to start.")
+        print("Simulated demo ready. Press Enter to start or Ctrl+C to stop.")
         try:
             input()
         except KeyboardInterrupt:
