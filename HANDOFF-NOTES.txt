@@ -15,7 +15,7 @@ Readable log lines from the simulated walkthrough
 who=demo-operator | what=ACT — read http error rate for api-service | why=investigate http errors after approval | when=2026-12-07T13:21:15+00:00 | whose name=Ifti Mahmood Gazi (approved) | simulated
 who=demo-operator | what=REFUSE — skip reading http error rate for api-service | why=The human approver denied the request. | when=2026-12-07T13:21:15+00:00 | whose name=Ifti Mahmood Gazi (denied) | simulated
 
-Simulated stranger test
+Stranger test with simulated monitoring data
 
 Participant: Gazi Tanzeen kamal
 Test date  December 7, 2026 (ET)

@@ -2,6 +2,8 @@
 
 TraceHound demonstrates how an incident investigation tool checks permission and waits for a named human’s approval before reading monitoring data. The walkthrough runs two simulated requests for the API service’s error rate. One read goes ahead and one is refused.
 
+The final demonstration also shows the same approval check for synthetic application logs. See [README.md](README.md) for that command.
+
 **Task 1 — Identify the approval decision.** Open a terminal in the TraceHound folder, the folder containing this file. Use this command with Python 3.11 or later.
 
 ```sh
@@ -24,4 +26,4 @@ Ifti Mahmood Gazi owns TraceHound and is the named approver in the two simulated
 
 ## Tested with
 
-Python 3.12, a fake monitoring backend, one simulated approval, and one simulated refusal. The repository tests cover approval, refusal, timeouts, clarification, and UTC query windows. A stranger walkthrough used this guide to identify the refusal and cancel before either request ran.
+Python 3.12, simulated monitoring data, and allowed and refused reads for both tools. The repository tests cover approval, timeout, clarification, UTC windows, and bounded log results. The [handoff notes](HANDOFF-NOTES.txt) record the stranger walkthrough with these metrics instructions. The metrics walkthrough and terminal stop were rechecked after the log tool was added.
