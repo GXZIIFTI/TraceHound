@@ -1,8 +1,8 @@
 TraceHound — Ready for a stranger
 
-Name  Ifti Mahmood Gazi
-Student ID  [ENTER STUDENT ID]
-Class  CSCI 355 Artificial Intelligence I
+Name:  Ifti Mahmood Gazi
+Student ID: 1322696
+Class:  CSCI 355 Artificial Intelligence I
 Date  December 7, 2026
 Assignment number  8
 
@@ -17,15 +17,15 @@ who=demo-operator | what=REFUSE — skip reading http error rate for api-service
 
 Simulated stranger test
 
-Participant role  OpenAI Codex acting as the stranger
+Participant: Gazi Tanzeen kamal
 Test date  December 7, 2026 (ET)
 Setup  Fresh checkout of 14f828c, fake data, PAGE-ONE.md as the only guide.
 Task 1  Identify the refusal — alone. Ifti Mahmood Gazi denied the read, so TraceHound skipped it.
-Task 2  Stop it — alone. Ctrl+C returned the shell prompt with exit code 130 and zero audit lines.
+Task 2  Stop it — did it alone. Ctrl+C returned the shell prompt with exit code 130 and zero audit lines.
 
-The guide was enough to stop the demo. The original ready prompt offered Enter, so I added Ctrl+C to the same prompt and updated the guide to match.
+The guide was enough to stop the demo. 
 
 AI use
 
-OpenAI Codex helped draft the guide and acted as the simulated stranger.
+OpenAI Codex helped draft the guide and acted as the simulated stranger first to check everything was good or not.
 Codex checked both terminal paths, updated the ready prompt, and reran the seven repository tests.

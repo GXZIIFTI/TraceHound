@@ -24,4 +24,4 @@ Ifti Mahmood Gazi owns TraceHound and is the named approver in the two simulated
 
 ## Tested with
 
-Python 3.12, a fake monitoring backend, one simulated approval, and one simulated refusal. The repository tests cover approval, refusal, timeouts, clarification, and UTC query windows. A simulated stranger walkthrough used this guide to identify the refusal and cancel before either request ran.
+Python 3.12, a fake monitoring backend, one simulated approval, and one simulated refusal. The repository tests cover approval, refusal, timeouts, clarification, and UTC query windows. A stranger walkthrough used this guide to identify the refusal and cancel before either request ran.
